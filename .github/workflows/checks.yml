@@ -1,0 +1,26 @@
+name: Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32.1.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Format and validate
+        run: nix develop . --command bash -lc 'tofu init -backend=false -input=false && just check'

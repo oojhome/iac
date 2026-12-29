@@ -1,0 +1,29 @@
+# iac
+
+OpenTofu/Terraform for the `oojhome` organization.
+
+Currently manages:
+
+- repository settings for `oojhome/.github`, `oojhome/gitops`, and `oojhome/iac`
+- `main` branch protection/rulesets for those repositories
+- required status checks (`checks`, `commits`) for `oojhome/gitops`
+
+Later: Cloudflare DNS, backup buckets, external hosts, and GitHub App wiring.
+
+## Usage
+
+```sh
+nix develop
+export GITHUB_TOKEN="$(nix run nixpkgs#gh -- auth token)"
+just init
+just plan
+just apply
+```
+
+The local state file is gitignored. Move to an encrypted remote state backend before using this from CI or another machine.
+
+## Notes
+
+- The GitHub provider needs `admin:org` and `repo` scopes. The `gh` login used for bootstrap has both.
+- Rulesets are currently repository-level because `oojhome` is on GitHub Free; organization-level rulesets/required workflows may need a paid plan.
+- `required_approving_review_count = 0` is intentional for a solo org: PRs are still required, but self-approval is not possible on GitHub.

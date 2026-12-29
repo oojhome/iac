@@ -1,0 +1,30 @@
+# terraform / opentofu
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfvars
+*.tfvars.json
+.terraform.tfstate.lock.info
+
+# nix / direnv
+.direnv/
+/result
+/result-*
+
+# editor / os
+.DS_Store
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+.vscode/
+*.env
+*.local
+*.secret
