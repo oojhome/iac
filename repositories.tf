@@ -37,7 +37,7 @@ import {
 resource "github_repository" "gitops" {
   name        = "gitops"
   description = "Homelab infrastructure, NixOS hosts/guests, images, and deploy config"
-  visibility  = "private"
+  visibility  = "public"
 
   has_issues             = local.repository_defaults.has_issues
   has_projects           = local.repository_defaults.has_projects
@@ -56,7 +56,7 @@ import {
 resource "github_repository" "iac" {
   name        = "iac"
   description = "OpenTofu/Terraform for oojhome org, DNS, and external infrastructure"
-  visibility  = "private"
+  visibility  = "public"
 
   has_issues             = local.repository_defaults.has_issues
   has_projects           = local.repository_defaults.has_projects
