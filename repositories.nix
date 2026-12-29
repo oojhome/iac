@@ -1,0 +1,64 @@
+let
+  defaults = {
+    has_issues = true;
+    has_projects = false;
+    has_wiki = false;
+    allow_squash_merge = true;
+    allow_merge_commit = false;
+    allow_rebase_merge = false;
+    delete_branch_on_merge = true;
+  };
+
+  mkRepository =
+    {
+      name,
+      description,
+      visibility,
+    }:
+    {
+      inherit name description visibility;
+      inherit (defaults)
+        has_issues
+        has_projects
+        has_wiki
+        allow_squash_merge
+        allow_merge_commit
+        allow_rebase_merge
+        delete_branch_on_merge
+        ;
+    };
+in
+{
+  import = [
+    {
+      to = "github_repository.org_github";
+      id = ".github";
+    }
+    {
+      to = "github_repository.gitops";
+      id = "gitops";
+    }
+    {
+      to = "github_repository.iac";
+      id = "iac";
+    }
+  ];
+
+  resource.github_repository.org_github = mkRepository {
+    name = ".github";
+    description = "oojhome org profile, community health, and reusable workflows";
+    visibility = "public";
+  };
+
+  resource.github_repository.gitops = mkRepository {
+    name = "gitops";
+    description = "Homelab infrastructure, NixOS hosts/guests, images, and deploy config";
+    visibility = "public";
+  };
+
+  resource.github_repository.iac = mkRepository {
+    name = "iac";
+    description = "OpenTofu/Terraform for oojhome org, DNS, and external infrastructure";
+    visibility = "public";
+  };
+}

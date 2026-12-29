@@ -1,6 +1,6 @@
 # iac
 
-OpenTofu/Terraform for the `oojhome` organization.
+OpenTofu/Terraform for the `oojhome` organization, authored with Terranix.
 
 Currently manages:
 
@@ -9,6 +9,16 @@ Currently manages:
 - required status checks (`checks`, `commits`) for `oojhome/gitops`
 
 Later: Cloudflare DNS, backup buckets, external hosts, and GitHub App wiring.
+
+## Layout
+
+- `versions.nix` — Terraform version, required providers, provider config
+- `repositories.nix` — repository resources and imports
+- `rulesets.nix` — branch rulesets
+- `default.nix` — imports the modules above
+- `flake.nix` — Terranix/flake-parts configuration and OpenTofu wrapper
+
+`config.tf.json` is generated and gitignored.
 
 ## Usage
 

@@ -1,4 +1,6 @@
 # terraform / opentofu
+terraform.tfstate.lock.info
+config.tf.json
 .terraform/
 *.tfstate
 *.tfstate.*

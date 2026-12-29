@@ -6,23 +6,26 @@ default:
 
 # Initialize the OpenTofu working directory
 init:
-    tofu init
+    nix run .#init
 
-# Format Nix and Terraform files
+# Format Nix files
 format:
     treefmt --walk git
-    tofu fmt -recursive
 
 # Validate formatting and configuration
 check:
     treefmt --ci --walk git
-    tofu fmt -check -recursive
+    nix run .#init
     tofu validate
 
 # Show planned changes
 plan:
-    tofu plan
+    nix run .#plan
 
 # Apply changes
 apply:
-    tofu apply
+    nix run .#apply
+
+# Destroy managed resources
+destroy:
+    nix run .#destroy
