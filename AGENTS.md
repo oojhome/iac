@@ -5,6 +5,6 @@ This repo manages `oojhome` organization settings and external infrastructure as
 - Config is authored with Terranix (`versions.nix`, `repositories.nix`, `rulesets.nix`, imported by `default.nix`) and evaluated/applied through OpenTofu via `nix develop` and the flake's `init`/`plan`/`apply`/`destroy` apps. Don't hand-edit `config.tf.json`; it is generated and gitignored.
 - `GITHUB_TOKEN` comes from the user's `gh` auth; never commit tokens or state files.
 - `github_repository` resources are imported from existing repos; changing repository names/visibility should be deliberate.
-- Branch protection: `gitops` requires `checks` and `commits` status checks; `.github` and `iac` require PRs only for now.
-- `oojhome` is on GitHub Free; repository rulesets require public repos, so `gitops`, `iac`, and `.github` are public. Keep plaintext secrets out of all repos.
+- Branch protection: `gitops` requires `checks` and `commits` status checks; `.github`, `iac`, and `docs` require PRs only for now.
+- `oojhome` is on GitHub Free; repository rulesets require public repos, so `gitops`, `iac`, `docs`, and `.github` are public. Keep plaintext secrets out of all repos.
 - Run `just check` before committing; commits follow Conventional Commits.

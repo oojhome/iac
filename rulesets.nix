@@ -36,6 +36,7 @@
     for_each = {
       org_github = "\${github_repository.org_github.name}";
       iac = "\${github_repository.iac.name}";
+      docs = "\${github_repository.docs.name}";
     };
     name = "protect-main";
     repository = "\${each.value}";
