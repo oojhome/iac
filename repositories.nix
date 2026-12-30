@@ -54,6 +54,18 @@ in
       to = "github_repository.containers";
       id = "containers";
     }
+    {
+      to = "github_repository_ruleset.gitops_main";
+      id = "gitops:30842942";
+    }
+    {
+      to = "github_repository_ruleset.basic_main[\"org_github\"]";
+      id = ".github:30842899";
+    }
+    {
+      to = "github_repository_ruleset.basic_main[\"iac\"]";
+      id = "iac:30842940";
+    }
   ];
 
   resource.github_repository.org_github = mkRepository {
