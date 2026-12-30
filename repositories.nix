@@ -42,6 +42,10 @@ in
       to = "github_repository.iac";
       id = "iac";
     }
+    {
+      to = "github_repository.docs";
+      id = "docs";
+    }
   ];
 
   resource.github_repository.org_github = mkRepository {
@@ -59,6 +63,12 @@ in
   resource.github_repository.iac = mkRepository {
     name = "iac";
     description = "OpenTofu/Terraform for oojhome org, DNS, and external infrastructure";
+    visibility = "public";
+  };
+
+  resource.github_repository.docs = mkRepository {
+    name = "docs";
+    description = "oojhome homelab documentation";
     visibility = "public";
   };
 }

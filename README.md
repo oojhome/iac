@@ -4,7 +4,7 @@ OpenTofu/Terraform for the `oojhome` organization, authored with Terranix.
 
 Currently manages:
 
-- repository settings for `oojhome/.github`, `oojhome/gitops`, and `oojhome/iac`
+- repository settings for `oojhome/.github`, `oojhome/gitops`, `oojhome/iac`, and `oojhome/docs`
 - `main` branch protection/rulesets for those repositories
 - required status checks (`checks`, `commits`) for `oojhome/gitops`
 
@@ -35,5 +35,5 @@ The local state file is gitignored. Move to an encrypted remote state backend be
 ## Notes
 
 - The GitHub provider needs `admin:org` and `repo` scopes. The `gh` login used for bootstrap has both.
-- `oojhome` is on GitHub Free, which only allows repository rulesets on **public** repositories. `gitops`, `iac`, and `.github` are public; their encrypted secrets are safe to commit, but keep plaintext secrets out. If any repo must be private, move the org to GitHub Team/Pro or accept that rulesets cannot be enforced there.
+- `oojhome` is on GitHub Free, which only allows repository rulesets on **public** repositories. `gitops`, `iac`, `docs`, and `.github` are public; their encrypted secrets are safe to commit, but keep plaintext secrets out. If any repo must be private, move the org to GitHub Team/Pro or accept that rulesets cannot be enforced there.
 - `required_approving_review_count = 0` is intentional for a solo org: PRs are still required, but self-approval is not possible on GitHub.
