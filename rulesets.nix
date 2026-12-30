@@ -38,6 +38,7 @@
       iac = "\${github_repository.iac.name}";
       docs = "\${github_repository.docs.name}";
       k8s = "\${github_repository.k8s.name}";
+      containers = "\${github_repository.containers.name}";
     };
     name = "protect-main";
     repository = "\${each.value}";
