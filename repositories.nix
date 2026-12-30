@@ -50,6 +50,10 @@ in
       to = "github_repository.k8s";
       id = "k8s";
     }
+    {
+      to = "github_repository.containers";
+      id = "containers";
+    }
   ];
 
   resource.github_repository.org_github = mkRepository {
@@ -79,6 +83,12 @@ in
   resource.github_repository.k8s = mkRepository {
     name = "k8s";
     description = "Kubernetes GitOps manifests for the oojhome homelab";
+    visibility = "public";
+  };
+
+  resource.github_repository.containers = mkRepository {
+    name = "containers";
+    description = "Nix OCI image definitions for the oojhome homelab";
     visibility = "public";
   };
 }
