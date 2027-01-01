@@ -17,10 +17,7 @@
     inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [ inputs.terranix.flakeModule ];
-      systems = [
-        "aarch64-darwin"
-        "x86_64-linux"
-      ];
+      systems = [ "x86_64-linux" ];
 
       perSystem =
         { pkgs, ... }:
@@ -39,7 +36,6 @@
               just
               nixfmt-tree
               opentofu
-              tflint
             ];
           };
 

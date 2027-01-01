@@ -14,9 +14,10 @@ format:
 
 # Validate formatting and configuration
 check:
+    nix flake check
     treefmt --ci --walk git
     nix run .#init
-    tofu validate
+    nix develop . --command tofu validate
 
 # Show planned changes
 plan:
