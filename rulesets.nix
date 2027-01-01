@@ -5,6 +5,8 @@
     target = "branch";
     enforcement = "active";
 
+    lifecycle.prevent_destroy = true;
+
     conditions = {
       ref_name = {
         include = [ "~DEFAULT_BRANCH" ];
@@ -44,6 +46,8 @@
     repository = "\${each.value}";
     target = "branch";
     enforcement = "active";
+
+    lifecycle.prevent_destroy = true;
 
     conditions = {
       ref_name = {
