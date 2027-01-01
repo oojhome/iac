@@ -1,5 +1,6 @@
-# Temporary bootstrap imports for existing GitHub resources.
-# Remove only after migrating state to a shared backend.
+# Bootstrap/recovery imports for existing GitHub resources.
+# Keep for state bootstrap/recovery; moved blocks in rulesets.nix track
+# historical addresses independently of backend migration.
 {
   import = [
     {
