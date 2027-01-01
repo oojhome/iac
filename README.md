@@ -34,6 +34,7 @@ The local state file is gitignored. Move to an encrypted remote state backend be
 
 ## Notes
 
+- Managed repositories and rulesets set `lifecycle.prevent_destroy = true`, and there is no `destroy` recipe. Intentional destructive actions require manual OpenTofu work after removing the lifecycle guard.
 - The GitHub provider needs `admin:org` and `repo` scopes. The `gh` login used for bootstrap has both.
 - `oojhome` is on GitHub Free, which only allows repository rulesets on **public** repositories. `gitops`, `iac`, `docs`, `k8s`, `containers`, and `.github` are public; their encrypted secrets are safe to commit, but keep plaintext secrets out. If any repo must be private, move the org to GitHub Team/Pro or accept that rulesets cannot be enforced there.
 - `required_approving_review_count = 0` is intentional for a solo org: PRs are still required, but self-approval is not possible on GitHub.

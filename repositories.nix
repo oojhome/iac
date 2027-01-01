@@ -26,6 +26,8 @@ let
         allow_rebase_merge
         delete_branch_on_merge
         ;
+
+      lifecycle.prevent_destroy = true;
     };
 in
 {

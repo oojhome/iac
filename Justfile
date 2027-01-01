@@ -25,7 +25,3 @@ plan:
 # Apply changes
 apply:
     nix run .#apply
-
-# Destroy managed resources
-destroy:
-    nix run .#destroy
