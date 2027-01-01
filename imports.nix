@@ -27,16 +27,28 @@
       id = "containers";
     }
     {
-      to = "github_repository_ruleset.gitops_main";
+      to = "github_repository_ruleset.main[\"gitops\"]";
       id = "gitops:30842942";
     }
     {
-      to = "github_repository_ruleset.basic_main[\"org_github\"]";
+      to = "github_repository_ruleset.main[\"org_github\"]";
       id = ".github:30842899";
     }
     {
-      to = "github_repository_ruleset.basic_main[\"iac\"]";
+      to = "github_repository_ruleset.main[\"iac\"]";
       id = "iac:30842940";
+    }
+    {
+      to = "github_repository_ruleset.main[\"docs\"]";
+      id = "docs:30886103";
+    }
+    {
+      to = "github_repository_ruleset.main[\"k8s\"]";
+      id = "k8s:30886105";
+    }
+    {
+      to = "github_repository_ruleset.main[\"containers\"]";
+      id = "containers:30886107";
     }
   ];
 }
