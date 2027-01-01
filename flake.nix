@@ -20,14 +20,33 @@
       systems = [ "x86_64-linux" ];
 
       perSystem =
-        { pkgs, ... }:
+        { config, pkgs, ... }:
+        let
+          scripts = config.terranix.terranixConfigurations.default.result.scripts;
+        in
         {
           terranix = {
+            exportApps = false;
             exportDevShells = false;
             terranixConfigurations.default = {
               modules = [ ./default.nix ];
               terraformWrapper.package = pkgs.opentofu;
               workdir = ".";
+            };
+          };
+
+          apps = {
+            init = {
+              program = scripts.init;
+              meta.description = "Initialize the OpenTofu working directory";
+            };
+            plan = {
+              program = scripts.plan;
+              meta.description = "Show planned OpenTofu changes";
+            };
+            apply = {
+              program = scripts.apply;
+              meta.description = "Apply OpenTofu changes";
             };
           };
 

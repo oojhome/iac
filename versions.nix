@@ -1,5 +1,5 @@
 {
-  terraform.required_version = "~> 1.13";
+  terraform.required_version = "~> 1.13.0";
 
   terraform.required_providers.github = {
     source = "integrations/github";

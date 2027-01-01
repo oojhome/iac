@@ -39,7 +39,7 @@ State is stored in a local, unencrypted `terraform.tfstate` that is gitignored. 
 
 ## Notes
 
-- Managed repositories and rulesets set `lifecycle.prevent_destroy = true`, and there is no `destroy` recipe. Intentional destructive actions require manual OpenTofu work after removing the lifecycle guard.
+- Managed repositories and rulesets set `lifecycle.prevent_destroy = true`, and there is no `destroy` recipe or flake app. Intentional destructive actions require manual OpenTofu work after removing the lifecycle guard.
 - `imports.nix` contains temporary bootstrap `import` blocks for existing GitHub repositories and rulesets. `rulesets.nix` maps the old ruleset addresses with `moved` blocks. Keep both until remote state migration is complete.
 - `oojhome` is on GitHub Free, which only allows repository rulesets on **public** repositories. All repositories in `repos.nix` are public; keep plaintext secrets out. If any repo must be private, move the org to GitHub Team/Pro or accept that rulesets cannot be enforced there.
 - `required_approving_review_count = 0` is intentional for a solo org: PRs are still required, but self-approval is not possible on GitHub.
