@@ -15,8 +15,8 @@ Later: Cloudflare DNS, backup buckets, external hosts, and GitHub App wiring.
 - `versions.nix`: Terraform version, required providers, provider config
 - `repos.nix`: single repository data table (name, description, visibility, required checks)
 - `repositories.nix`: `github_repository` resources generated from `repos.nix`
-- `rulesets.nix`: branch rulesets generated from `repos.nix`
-- `imports.nix`: temporary bootstrap imports for existing GitHub resources
+- `rulesets.nix`: one `protect-main` ruleset per repository generated from `repos.nix`, with `required_status_checks` emitted when `required_checks` is non-empty
+- `imports.nix`: temporary bootstrap imports for existing GitHub repositories and rulesets
 - `default.nix`: imports the modules above
 - `flake.nix`: Terranix/flake-parts configuration and OpenTofu wrapper
 
@@ -40,6 +40,6 @@ State is stored in a local, unencrypted `terraform.tfstate` that is gitignored. 
 ## Notes
 
 - Managed repositories and rulesets set `lifecycle.prevent_destroy = true`, and there is no `destroy` recipe. Intentional destructive actions require manual OpenTofu work after removing the lifecycle guard.
-- `imports.nix` contains temporary bootstrap `import` blocks for existing GitHub resources. Keep them until remote state migration is complete.
+- `imports.nix` contains temporary bootstrap `import` blocks for existing GitHub repositories and rulesets. `rulesets.nix` maps the old ruleset addresses with `moved` blocks. Keep both until remote state migration is complete.
 - `oojhome` is on GitHub Free, which only allows repository rulesets on **public** repositories. All repositories in `repos.nix` are public; keep plaintext secrets out. If any repo must be private, move the org to GitHub Team/Pro or accept that rulesets cannot be enforced there.
 - `required_approving_review_count = 0` is intentional for a solo org: PRs are still required, but self-approval is not possible on GitHub.

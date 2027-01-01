@@ -13,9 +13,9 @@ let
     };
   };
 
-  mkRuleset = repository: requiredChecks: {
+  rulesetBody = {
     name = "protect-main";
-    inherit repository;
+    repository = "\${each.value.repository}";
     target = "branch";
     enforcement = "active";
 
@@ -28,23 +28,55 @@ let
       };
     };
 
-    rules =
-      commonRules
-      // lib.optionalAttrs (requiredChecks != [ ]) {
-        required_status_checks = {
+    rules = commonRules // {
+      dynamic.required_status_checks = {
+        for_each = "\${length(each.value.required_checks) > 0 ? [each.value.required_checks] : []}";
+        content = {
           strict_required_status_checks_policy = true;
-          required_check = map (context: { inherit context; }) requiredChecks;
+          dynamic.required_check = {
+            for_each = "\${required_status_checks.value}";
+            content = {
+              context = "\${required_check.value}";
+            };
+          };
         };
       };
+    };
   };
-
-  basicRepos = lib.filterAttrs (_: repo: repo.required_checks == [ ]) repos;
 in
 {
-  resource.github_repository_ruleset.gitops_main = mkRuleset "\${github_repository.gitops.name}" repos.gitops.required_checks;
+  moved = [
+    {
+      from = "github_repository_ruleset.gitops_main";
+      to = "github_repository_ruleset.main[\"gitops\"]";
+    }
+    {
+      from = "github_repository_ruleset.basic_main[\"org_github\"]";
+      to = "github_repository_ruleset.main[\"org_github\"]";
+    }
+    {
+      from = "github_repository_ruleset.basic_main[\"iac\"]";
+      to = "github_repository_ruleset.main[\"iac\"]";
+    }
+    {
+      from = "github_repository_ruleset.basic_main[\"docs\"]";
+      to = "github_repository_ruleset.main[\"docs\"]";
+    }
+    {
+      from = "github_repository_ruleset.basic_main[\"k8s\"]";
+      to = "github_repository_ruleset.main[\"k8s\"]";
+    }
+    {
+      from = "github_repository_ruleset.basic_main[\"containers\"]";
+      to = "github_repository_ruleset.main[\"containers\"]";
+    }
+  ];
 
-  resource.github_repository_ruleset.basic_main = {
-    for_each = lib.mapAttrs (key: _: "\${github_repository.${key}.name}") basicRepos;
+  resource.github_repository_ruleset.main = {
+    for_each = lib.mapAttrs (key: repo: {
+      repository = "\${github_repository.${key}.name}";
+      required_checks = repo.required_checks;
+    }) repos;
   }
-  // mkRuleset "\${each.value}" [ ];
+  // rulesetBody;
 }
