@@ -1,5 +1,8 @@
 set positional-arguments
 
+# Just runs recipes from this file's directory (the repo root).
+# Direct `nix run .#init|plan|apply` commands use the current directory.
+
 # Show available recipes
 default:
     @just --list

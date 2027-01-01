@@ -27,6 +27,7 @@
         {
           terranix = {
             exportApps = false;
+            exportPackages = false;
             exportDevShells = false;
             terranixConfigurations.default = {
               modules = [ ./default.nix ];
