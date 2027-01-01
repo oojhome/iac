@@ -2,7 +2,7 @@
 
 OpenTofu/Terraform for the `oojhome` organization, authored with Terranix.
 
-Currently manages:
+Current scope is GitHub repository settings and branch rulesets:
 
 - repository settings for the repositories in `repos.nix`
 - `main` branch protection/rulesets for those repositories
@@ -26,17 +26,20 @@ Later: Cloudflare DNS, backup buckets, external hosts, and GitHub App wiring.
 
 ```sh
 nix develop
+nix run nixpkgs#gh -- auth status
 export GITHUB_TOKEN="$(nix run nixpkgs#gh -- auth token)"
 just init
 just plan
 just apply
 ```
 
-The local state file is gitignored. Move to an encrypted remote state backend before using this from CI or another machine.
+The GitHub provider requires a token with `admin:org` and `repo` scopes. Verify the login and scopes with `gh auth status` before exporting `GITHUB_TOKEN`.
+
+State is stored in a local, unencrypted `terraform.tfstate` that is gitignored. It can contain sensitive values; do not commit or share it. Migration to a remote state backend is a TODO blocked on choosing that backend. Do not apply from CI or another machine until state is migrated.
 
 ## Notes
 
 - Managed repositories and rulesets set `lifecycle.prevent_destroy = true`, and there is no `destroy` recipe. Intentional destructive actions require manual OpenTofu work after removing the lifecycle guard.
-- The GitHub provider needs `admin:org` and `repo` scopes. The `gh` login used for bootstrap has both.
+- `imports.nix` contains temporary bootstrap `import` blocks for existing GitHub resources. Keep them until remote state migration is complete.
 - `oojhome` is on GitHub Free, which only allows repository rulesets on **public** repositories. All repositories in `repos.nix` are public; keep plaintext secrets out. If any repo must be private, move the org to GitHub Team/Pro or accept that rulesets cannot be enforced there.
 - `required_approving_review_count = 0` is intentional for a solo org: PRs are still required, but self-approval is not possible on GitHub.

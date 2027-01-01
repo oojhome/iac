@@ -1,11 +1,13 @@
 # Agent guidance
 
-This repo manages `oojhome` organization settings and external infrastructure as code.
+This repo manages `oojhome` GitHub repositories and rulesets as code. Current scope is GitHub repositories/rulesets only.
 
 - Config is authored with Terranix (`versions.nix`, `repos.nix`, `repositories.nix`, `rulesets.nix`, `imports.nix`, imported by `default.nix`) and evaluated/applied through OpenTofu via `nix develop` and the flake's `init`/`plan`/`apply` apps. Don't hand-edit `config.tf.json`; it is generated and gitignored.
-- `GITHUB_TOKEN` comes from the user's `gh` auth; never commit tokens or state files.
+- `GITHUB_TOKEN` comes from `gh auth token`; the token needs `admin:org` and `repo` scopes. Check with `gh auth status`. Never commit tokens or state files.
+- State is local and unencrypted in `terraform.tfstate` (gitignored) and can contain sensitive values. Remote state migration is a TODO blocked on backend choice; do not use CI or another machine for apply until migrated.
 - `repos.nix` is the single repository table; repositories and required status checks are generated from it. Keep Terraform resource keys stable.
 - `github_repository` resources are imported from existing repos; changing repository names/visibility should be deliberate.
+- `imports.nix` holds temporary bootstrap import blocks for existing GitHub resources. Keep them until remote state migration is complete.
 - Repositories and rulesets use `lifecycle.prevent_destroy = true`; there is no `destroy` recipe. Intentional destructive actions require manual OpenTofu work after removing the lifecycle guard.
 - Branch protection and required status checks are generated from `repos.nix`.
 - `oojhome` is on GitHub Free; repository rulesets require public repos, so repositories in `repos.nix` are public. Keep plaintext secrets out of all repos.
